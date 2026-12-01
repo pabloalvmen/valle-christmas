@@ -347,6 +347,42 @@ figure { margin: 0; }
 .final-botones .oro { background: var(--g-dorado); color: var(--cereza-oscuro); }
 .final-botones .linea { color: #fff; border: 1.2px solid rgba(255,255,255,.7); font-size: 15px; }
 
+/* ---------- Día 2: «nuestro día» y marco dorado ---------- */
+.juntos { position: relative; text-align: center; padding: 24px 18px 22px; border-radius: 26px; color: #fff; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.22), transparent 60%), linear-gradient(150deg, #5E1533, var(--cereza-oscuro) 45%, var(--cereza) 80%, var(--rosa-chicle));
+  border: 1.5px solid var(--dorado); box-shadow: 0 14px 30px rgba(158,15,46,.32), inset 0 0 0 4px rgba(255,255,255,.07); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.juntos .ceja-oro { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; color: var(--dorado-claro); }
+.juntos h3 { margin: 0; font-family: var(--f-titulo); font-weight: 600; font-size: 27px; line-height: 1.15; text-wrap: balance; }
+.juntos .hilo { width: 150px; height: 1px; background: linear-gradient(90deg, transparent, var(--dorado-claro), transparent); }
+.juntos .tres { display: flex; gap: 10px; }
+.juntos .tres div { width: 78px; padding: 12px 0 10px; border-radius: 18px; background: rgba(255,255,255,.14); border: 1px solid rgba(243,225,180,.55); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.juntos .tres b { font-family: var(--f-titulo); font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.juntos .tres span { font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--dorado-claro); }
+.juntos .total { margin: 0; font-family: var(--f-mano); font-weight: 700; font-size: 27px; line-height: 1.2; color: #fff; }
+
+.marco-zona { padding: 34px 6px 4px; }
+.marco { position: relative; max-width: 380px; margin-inline: auto; padding: 20px; border-radius: 8px;
+  background: linear-gradient(135deg, #FBEFC8 0%, #D4AF6A 18%, #FFF6D8 34%, #B48E46 52%, #EBD08F 70%, #9C7936 100%);
+  box-shadow: 0 26px 44px rgba(91,35,55,.34), 0 6px 12px rgba(91,35,55,.22),
+    inset 0 0 0 1px rgba(255,255,255,.75), inset 0 0 0 6px rgba(156,121,54,.5), inset 0 0 0 7px rgba(255,246,216,.85), inset 0 0 16px rgba(110,78,26,.45); }
+.marco .brillo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.marco .brillo::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: brillo-marco 5.5s ease-in-out 1.2s infinite; }
+@keyframes brillo-marco { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.marco .esquina { position: absolute; width: 46px; height: 46px; color: #7C5B1F; opacity: .8; pointer-events: none; }
+.marco .esquina.a { top: 3px; left: 3px; } .marco .esquina.b { top: 3px; right: 3px; transform: scaleX(-1); }
+.marco .esquina.c { bottom: 3px; left: 3px; transform: scaleY(-1); } .marco .esquina.d { bottom: 3px; right: 3px; transform: scale(-1); }
+.marco .paspartu { position: relative; background: linear-gradient(180deg, #FFFDF8, #FBF1E6); padding: 14px;
+  box-shadow: inset 0 3px 8px rgba(91,35,55,.38), inset 0 0 0 1px rgba(124,91,31,.55); }
+.marco .paspartu img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; background: var(--rosa-bebe);
+  outline: 1.5px solid var(--dorado); outline-offset: 3px; box-shadow: 0 1px 6px rgba(91,35,55,.3); }
+.marco .lazo-marco { position: absolute; left: 50%; top: -34px; width: 92px; transform: translateX(-50%); filter: drop-shadow(0 4px 5px rgba(91,35,55,.35)); pointer-events: none; }
+.marco .lazo-marco svg { display: block; width: 100%; height: auto; }
+.marco .placa { position: absolute; left: 50%; bottom: -15px; transform: translateX(-50%); white-space: nowrap; padding: 7px 18px; border-radius: 4px;
+  background: linear-gradient(180deg, #FFF3CF, #D4AF6A 55%, #B48E46); border: 1px solid #8A6A2A; box-shadow: 0 4px 8px rgba(91,35,55,.3), inset 0 1px 0 rgba(255,255,255,.8);
+  font-family: var(--f-titulo); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #5E4313; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
+.marco-zona .pie { margin-top: 30px; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -458,9 +494,10 @@ const SORPRESAS = [
   { dia: 1, emoji: "💌", titulo: "Empieza la magia", bloques: [
     { t: "video", archivo: "video_dia1.mp4", portada: "video_dia1_portada.jpg", pie: "El día que te conocí." },
     { t: "carta", texto: "Mi amor:\n\nHoy empieza diciembre y, con él, una cuenta atrás muy especial. Durante 24 días, cada mañana tendrás una cajita esperándote: a veces una carta, a veces un recuerdo, a veces un plan para hacer juntos… y siempre, siempre, un pedacito de lo mucho que te quiero.\n\nLas cosas bonitas llegan poquito a poquito. 🎀" } ] },
-  { dia: 2, emoji: "🤗", titulo: "Un abrazo infinito", bloques: [
-    { t: "mensaje", texto: "Hay abrazos que curan cualquier cosa. Este es uno de ellos." },
-    { t: "cupon", titulo: "Abrazo infinito", detalle: "Válido por un abrazo de esos que duran hasta que tú digas basta (y yo no pienso decirlo nunca)." } ] },
+  { dia: 2, emoji: "💋", titulo: "Nuestro día", bloques: [
+    { t: "juntos", desde: "2023-09-02", ceja: "Todo empezó un", fecha: "2 de septiembre de 2023" },
+    { t: "marco", archivo: "foto_dia2.jpg", placa: "Tu regalo de hoy", pie: "Custodiado por mí hasta mañana." },
+    { t: "carta", texto: "Mi amor:\n\nHoy es 2, y el 2 es nuestro día. Un 2 de septiembre de 2023 empezamos a salir, y desde entonces no hay un 2 que se me pase sin acordarme.\n\nTu regalo de hoy es el perfilador de la foto. De momento lo tengo yo, bien guardado. Mañana te lo subo para que lo uses ya.\n\nFeliz día 2. 💋" } ] },
   { dia: 3, emoji: "📸", titulo: "Nuestra primera foto", bloques: [
     { t: "foto", archivo: "foto_dia3.jpg", pie: "La primera de muchísimas." },
     { t: "mensaje", texto: "Míranos. Ahí ya se notaba que esto iba en serio." } ] },
@@ -953,10 +990,27 @@ const pendiente = (icono, texto, archivo, ancha) => `<div class="pendiente ${anc
 const polaroid = (archivo, pie) => `<figure class="polaroid"><img src="${esc(archivo)}" alt="${esc(pie || "Foto")}" data-falta="${esc(archivo)}" loading="lazy">${pie ? `<figcaption>${esc(pie)}</figcaption>` : ""}</figure>`;
 const mmss = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
 
+function juntosDesde(iso) {
+  const [y, m, d] = iso.split("-").map(Number), h = ahora();
+  let a = h.getFullYear() - y, me = h.getMonth() + 1 - m, di = h.getDate() - d;
+  if (di < 0) { me--; di += new Date(h.getFullYear(), h.getMonth(), 0).getDate(); }
+  if (me < 0) { a--; me += 12; }
+  const total = Math.round((Date.UTC(h.getFullYear(), h.getMonth(), h.getDate()) - Date.UTC(y, m - 1, d)) / 864e5);
+  return { a, me, di, total };
+}
+const ESQUINA = `<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M6 40V16C6 10 10 6 16 6h24"/><path d="M11 30c0-11 8-19 19-19"/><path d="M11 11c6 0 9 3 9 9M11 11c0 6 3 9 9 9"/><circle cx="11" cy="11" r="2.2" fill="currentColor" stroke="none"/><circle cx="34" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="6" cy="34" r="1.2" fill="currentColor" stroke="none"/></svg>`;
 function bloqueHTML(b, dia, i) {
   switch (b.t) {
     case "carta": return `<div class="b carta"><p>${esc(b.texto)}</p><p class="firma mano">Te quiero, ${esc(b.firma || A.firma)} ♡</p></div>`;
     case "mensaje": return `<div class="b mensaje"><span class="comilla" aria-hidden="true">“</span><p>${esc(b.texto)}</p></div>`;
+    case "juntos": { const j = juntosDesde(b.desde); const pl = (n, uno, mas) => n === 1 ? uno : mas;
+      return `<div class="b juntos"><p class="ceja-oro">${esc(b.ceja)}</p><h3>${esc(b.fecha)}</h3><div class="hilo"></div>
+      <div class="tres"><div><b>${j.a}</b><span>${pl(j.a, "año", "años")}</span></div><div><b>${j.me}</b><span>${pl(j.me, "mes", "meses")}</span></div><div><b>${j.di}</b><span>${pl(j.di, "día", "días")}</span></div></div>
+      <p class="total">${j.total} días contigo</p></div>`; }
+    case "marco": return `<div class="b marco-zona"><figure class="marco"><div class="lazo-marco"><svg viewBox="0 0 100 80" aria-hidden="true">${lazo()}</svg></div>
+      ${["a", "b", "c", "d"].map(e => `<span class="esquina ${e}">${ESQUINA}</span>`).join("")}
+      <div class="paspartu"><img src="${esc(b.archivo)}" alt="${esc(b.pie || "Foto")}" data-falta="${esc(b.archivo)}"></div>
+      <div class="brillo"></div>${b.placa ? `<span class="placa">${esc(b.placa)}</span>` : ""}</figure>${b.pie ? `<p class="pie">${esc(b.pie)}</p>` : ""}</div>`;
     case "foto": return `<div class="b">${polaroid(b.archivo, b.pie)}</div>`;
     case "galeria": return `<div class="b"><div class="galeria-tira">${b.archivos.map(a => polaroid(a, "")).join("")}</div>${b.pie ? `<p class="pie">${esc(b.pie)}</p>` : ""}</div>`;
     case "video": return `<div class="b"><figure class="polaroid" style="transform:none"><video src="${esc(b.archivo)}" controls playsinline preload="metadata" ${b.portada ? `poster="${esc(b.portada)}"` : ""} data-falta="${esc(b.archivo)}"></video>${b.pie ? `<figcaption>${esc(b.pie)}</figcaption>` : ""}</figure></div>`;
