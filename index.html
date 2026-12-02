@@ -390,6 +390,17 @@ figure { margin: 0; }
   font-family: var(--f-titulo); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #5E4313; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
 .marco-zona .pie { margin-top: 30px; }
 
+/* ---------- Día 3: mosaico de aventuras (todo en marcha a la vez) ---------- */
+.aventuras { padding: 10px; border-radius: 26px; background: #fff; border: 1px solid var(--rosa-pastel); box-shadow: 0 12px 28px rgba(145,87,107,.22); }
+.aventuras .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aventuras .celda { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--rosa-bebe); isolation: isolate; }
+.aventuras .celda video, .aventuras .celda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.aventuras .celda.foto img { animation: respira 14s ease-in-out infinite alternate; }
+@keyframes respira { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-1.5%, -1%); } }
+.aventuras .celda::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 62%, rgba(43,10,28,.5)); }
+.aventuras .celda span { position: absolute; left: 10px; bottom: 9px; z-index: 1; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
+.aventuras .lema { margin: 14px 6px 8px; text-align: center; font-family: var(--f-mano); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--cereza); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -505,9 +516,13 @@ const SORPRESAS = [
     { t: "juntos", desde: "2023-09-02", ceja: "Todo empezó un", fecha: "2 de septiembre de 2023" },
     { t: "marco", archivo: "foto_dia2.jpg", placa: "Tu regalo de hoy", pie: "Custodiado por mí hasta mañana." },
     { t: "carta", texto: "Mi amor:\n\nHoy es 2, y el 2 es nuestro día. Un 2 de septiembre de 2023 empezamos a salir, y desde entonces no hay un 2 que se me pase sin acordarme.\n\nTu regalo de hoy es el perfilador de la foto. De momento lo tengo yo, bien guardado. Mañana te lo subo para que lo uses ya.\n\nFeliz día 2. 💋" } ] },
-  { dia: 3, emoji: "📸", titulo: "Nuestra primera foto", bloques: [
-    { t: "foto", archivo: "foto_dia3.jpg", pie: "La primera de muchísimas." },
-    { t: "mensaje", texto: "Míranos. Ahí ya se notaba que esto iba en serio." } ] },
+  { dia: 3, emoji: "🌊", titulo: "Nuestras aventuras", bloques: [
+    { t: "aventuras", lema: "Y las que nos quedan.", celdas: [
+      { video: "aventura_paddle.mp4", portada: "aventura_paddle.jpg", etiqueta: "Paddle surf" },
+      { video: "aventura_parapente.mp4", portada: "aventura_parapente.jpg", etiqueta: "Parapente" },
+      { video: "aventura_kayak.mp4", portada: "aventura_kayak.jpg", etiqueta: "Kayak" },
+      { foto: "aventura_nieve.jpg", etiqueta: "Nieve" } ] },
+    { t: "mensaje", texto: "Amor, por seguir creciendo a tu lado, haciendo todas estas aventuras." } ] },
   { dia: 4, emoji: "✨", titulo: "Cosas que me encantan de ti", bloques: [
     { t: "lista", titulo: "Cosas que me encantan de ti", elementos: [
       "Tu risa, sobre todo cuando no puedes parar.",
@@ -1018,6 +1033,9 @@ function bloqueHTML(b, dia, i) {
       ${["a", "b", "c", "d"].map(e => `<span class="esquina ${e}">${ESQUINA}</span>`).join("")}
       <div class="paspartu"><img src="${esc(b.archivo)}" alt="${esc(b.pie || "Foto")}" data-falta="${esc(b.archivo)}"></div>
       <div class="brillo"></div>${b.placa ? `<span class="placa">${esc(b.placa)}</span>` : ""}</figure>${b.pie ? `<p class="pie">${esc(b.pie)}</p>` : ""}</div>`;
+    case "aventuras": return `<div class="b aventuras"><div class="rejilla">${b.celdas.map(c => `<div class="celda ${c.foto ? "foto" : ""}">${c.foto
+      ? `<img src="${esc(c.foto)}" alt="${esc(c.etiqueta)}">`
+      : `<video class="mudo" src="${esc(c.video)}" poster="${esc(c.portada)}" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="${esc(c.etiqueta)}"></video>`}<span>${esc(c.etiqueta)}</span></div>`).join("")}</div>${b.lema ? `<p class="lema">${esc(b.lema)}</p>` : ""}</div>`;
     case "foto": return `<div class="b">${polaroid(b.archivo, b.pie)}</div>`;
     case "galeria": return `<div class="b"><div class="galeria-tira">${b.archivos.map(a => polaroid(a, "")).join("")}</div>${b.pie ? `<p class="pie">${esc(b.pie)}</p>` : ""}</div>`;
     case "video": return `<div class="b"><figure class="polaroid" style="transform:none"><video src="${esc(b.archivo)}" controls playsinline preload="metadata" ${b.portada ? `poster="${esc(b.portada)}"` : ""} data-falta="${esc(b.archivo)}"></video>${b.pie ? `<figcaption>${esc(b.pie)}</figcaption>` : ""}</figure></div>`;
@@ -1049,7 +1067,13 @@ function activarBloques(raiz, dia) {
     const v = m.tagName === "VIDEO";
     m.outerHTML = pendiente(v ? "🎬" : "📷", v ? "Aquí irá un vídeo para ti" : "Aquí irá una foto nuestra", m.dataset.falta, v);
   }, { once: true }));
-  raiz.querySelectorAll("video").forEach(v => { v.addEventListener("play", () => musica.silenciar()); v.addEventListener("pause", () => musica.reanudar()); reproductores.add(v); });
+  raiz.querySelectorAll("video:not(.mudo)").forEach(v => { v.addEventListener("play", () => musica.silenciar()); v.addEventListener("pause", () => musica.reanudar()); reproductores.add(v); });
+  const mudos = [...raiz.querySelectorAll("video.mudo")];
+  if (mudos.length) {
+    const todos = () => mudos.forEach(v => { v.muted = true; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    mudos.forEach(v => reproductores.add(v)); todos(); setTimeout(todos, 600);
+    raiz.addEventListener("click", todos); raiz.addEventListener("touchstart", todos, { passive: true });
+  }
   raiz.querySelectorAll("[data-cupon]").forEach(el => {
     const i = +el.dataset.cupon; let confirmando = false;
     pintarCupon(el, dia, i, false);
