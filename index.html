@@ -22,6 +22,9 @@ img { max-width: 100%; }
 </style>
 </head>
 <body>
+<title>Valle's Christmas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* Layout: una sola columna tipo app de móvil; cuatro pantallas (código, bienvenida, portada, calendario)
    y dos capas a pantalla completa (apertura de un día y gran final del 24). Look único «Pink Christmas». */
@@ -390,6 +393,62 @@ figure { margin: 0; }
   font-family: var(--f-titulo); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #5E4313; text-shadow: 0 1px 0 rgba(255,255,255,.55); }
 .marco-zona .pie { margin-top: 30px; }
 
+/* ---------- Día 4: el voto (reutiliza la tarjeta cereza de «juntos») ---------- */
+.voto { padding: 30px 22px 28px; gap: 16px; }
+.voto h3 { font-style: italic; font-size: 25px; line-height: 1.3; max-width: 17em; }
+.voto .adorno { display: flex; align-items: center; gap: 12px; color: var(--dorado-claro); font-size: 15px; }
+.voto .adorno i { width: 62px; height: 1px; background: linear-gradient(90deg, transparent, var(--dorado-claro)); }
+.voto .adorno i:last-child { transform: scaleX(-1); }
+.voto .adorno span { animation: latido 1.8s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 18% { transform: scale(1.28); } 36% { transform: scale(1); } 54% { transform: scale(1.18); } }
+.voto .total { font-size: 31px; text-wrap: balance; }
+
+/* ---------- Día 5: la carta que sale de su sobre ---------- */
+.misiva { display: flex; flex-direction: column; align-items: center; }
+.sobre-escena { width: 100%; max-height: 600px; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 14px 0 6px;
+  transition: max-height .9s ease, opacity .55s ease, padding .9s ease, transform .9s ease; -webkit-tap-highlight-color: transparent; }
+.sobre-cuerpo { --ancho: min(300px, 74vw); display: block; flex: none; position: relative; width: var(--ancho); height: calc(var(--ancho) * 2 / 3); perspective: 900px; filter: drop-shadow(0 16px 22px rgba(145,87,107,.32));
+  animation: sobre-flota 3.4s ease-in-out infinite; transition: margin-top .8s cubic-bezier(.3,.9,.3,1); }
+@keyframes sobre-flota { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1deg); } }
+.sobre-cuerpo > * { position: absolute; display: block; }
+.s-fondo { inset: 0; z-index: 0; border-radius: 10px; background: linear-gradient(180deg, #E59AB2, #F4C3D1); }
+.s-hoja { left: 7%; right: 7%; top: 7%; height: 86%; z-index: 2; border-radius: 6px 6px 0 0; box-shadow: 0 -2px 8px rgba(91,35,55,.18);
+  background: repeating-linear-gradient(180deg, transparent 0 17px, rgba(229,163,182,.42) 17px 18px), var(--papel); transition: transform 1.1s cubic-bezier(.3,.9,.3,1); }
+.s-hoja::before { content: "♥\FE0E"; position: absolute; top: 10px; left: 0; right: 0; text-align: center; color: var(--rosa-chicle); font-size: 18px; }
+.s-frente { inset: 0; width: 100%; height: 100%; z-index: 3; border-radius: 10px; }
+.s-solapa { top: 0; left: 0; width: 100%; height: 56%; z-index: 4; border-radius: 10px 10px 0 0; transform-origin: 50% 0;
+  filter: drop-shadow(0 3px 3px rgba(145,87,107,.24)); transition: transform .8s cubic-bezier(.5,0,.3,1); }
+.s-para { left: 0; right: 0; bottom: 7%; z-index: 4; text-align: center; font-family: var(--f-mano); font-weight: 700; font-size: 31px; line-height: 1.1; color: var(--cereza); pointer-events: none; }
+.s-lacre { left: 50%; top: 56%; width: 56px; height: 56px; margin: -28px 0 0 -28px; z-index: 5; border-radius: 50%; display: grid; place-items: center;
+  color: var(--dorado-claro); font-size: 24px; background: radial-gradient(circle at 35% 30%, #EC5578, var(--cereza) 48%, var(--cereza-oscuro));
+  box-shadow: 0 3px 6px rgba(91,35,55,.42), inset 0 0 0 3px rgba(255,255,255,.15), inset 0 -3px 5px rgba(0,0,0,.2);
+  animation: latido 1.8s ease-in-out infinite; transition: transform .45s ease, opacity .45s ease; }
+.sobre-toca { font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--rosa-chicle); animation: sobre-toca 1.8s ease-in-out infinite; }
+@keyframes sobre-toca { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.misiva.abre .sobre-cuerpo { margin-top: 118px; }
+.misiva.abre .s-solapa { transform: rotateX(180deg); }
+.misiva.abre .s-lacre { animation: none; transform: scale(1.7) rotate(18deg); opacity: 0; }
+.misiva.abre .sobre-toca { animation: none; opacity: 0; transition: opacity .3s; }
+.misiva.abre2 .s-solapa { z-index: 1; filter: brightness(.94); }
+.misiva.sale .s-hoja { transform: translateY(-64%); }
+.misiva.abierta .sobre-escena { max-height: 0; padding: 0; opacity: 0; transform: scale(.86); overflow: hidden; pointer-events: none; }
+.sobre-contenido { width: 100%; display: flex; flex-direction: column; gap: 28px; }
+.sobre-contenido[hidden] { display: none; }
+.abanico { display: flex; justify-content: center; padding: 16px 0 2px; }
+.abanico .polaroid { width: 37%; flex: none; margin: 0 -3.5%; padding: 6px 6px 20px; border-radius: 4px; transform: rotate(var(--r)) translateY(var(--y));
+  animation: sobre-cae .95s cubic-bezier(.2,1.25,.4,1) var(--d) both; }
+.abanico .polaroid:nth-child(2) { z-index: 1; }
+@keyframes sobre-cae { from { opacity: 0; transform: translateY(-80px) rotate(0deg) scale(.45); } }
+.carta-viva { transform-origin: 50% 0; animation: sobre-despliega .95s cubic-bezier(.2,.9,.3,1) .5s both; }
+@keyframes sobre-despliega { from { opacity: 0; transform: perspective(700px) rotateX(-75deg) scaleY(.6); } }
+.carta-viva p { white-space: normal; animation: sobre-tinta 1.1s ease-out var(--d) both; }
+.carta-viva p + p:not(.firma) { margin-top: 32px; }
+@keyframes sobre-tinta { from { opacity: 0; filter: blur(6px); transform: translateY(8px); } }
+.polaroid.final { position: relative; width: min(100%, 330px); margin-top: 6px; transform: rotate(1.6deg); animation: sobre-cae 1s cubic-bezier(.2,1.2,.4,1) var(--d) both; }
+.polaroid.final img { aspect-ratio: 4 / 5; }
+.polaroid.final::before { content: ""; position: absolute; top: -13px; left: 50%; width: 104px; height: 27px; transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(90deg, rgba(245,140,174,.62) 0 9px, rgba(255,255,255,.55) 9px 13px); box-shadow: 0 1px 3px rgba(91,35,55,.18); }
+
 /* ---------- Día 3: mosaico de aventuras (todo en marcha a la vez) ---------- */
 .aventuras { padding: 10px; border-radius: 26px; background: #fff; border: 1px solid var(--rosa-pastel); box-shadow: 0 12px 28px rgba(145,87,107,.22); }
 .aventuras .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -523,16 +582,13 @@ const SORPRESAS = [
       { video: "aventura_kayak.mp4", portada: "aventura_kayak.jpg", etiqueta: "Kayak" },
       { foto: "aventura_nieve.jpg", etiqueta: "Nieve" } ] },
     { t: "mensaje", texto: "Amor, por seguir creciendo a tu lado, haciendo todas estas aventuras." } ] },
-  { dia: 4, emoji: "✨", titulo: "Cosas que me encantan de ti", bloques: [
-    { t: "lista", titulo: "Cosas que me encantan de ti", elementos: [
-      "Tu risa, sobre todo cuando no puedes parar.",
-      "Cómo arrugas la nariz cuando algo no te convence.",
-      "Que me escuches de verdad, incluso cuando digo tonterías.",
-      "Lo bonita que estás recién levantada (sí, también).",
-      "Que contigo cualquier plan se convierte en el mejor plan." ] } ] },
-  { dia: 5, emoji: "🎶", titulo: "Una canción para ti", bloques: [
-    { t: "cancion", archivo: "cajita_de_musica.mp3", titulo: "Jingle Bells", artista: "Versión cajita de música",
-      dedicatoria: "Este año, cada vez que suene un villancico, quiero que pienses en nosotros." } ] },
+  { dia: 4, emoji: "🤍", titulo: "Orgulloso de ti", bloques: [
+    { t: "marco", archivo: "foto_dia4.jpg", placa: "Mi orgullo", proporcion: "2 / 3" },
+    { t: "carta", texto: "Amor:\n\nQué orgulloso estoy de la mujer que tengo a mi lado.\n\nTrabajadora, estudiosa, de las que se dejan la piel cada día por un futuro mejor. Te veo luchar por lo que quieres y no puedo admirarte más." },
+    { t: "voto", ceja: "Estoy deseando que llegue ya el día", frase: "en que, por fin, te esté esperando en el altar para casarme contigo", cierre: "Porque te amo y lo eres todo para mí." } ] },
+  { dia: 5, emoji: "🌹", titulo: "Una carta para ti", bloques: [
+    { t: "sobre", para: "Para mi vida", fotos: ["foto_dia5_1.jpg", "foto_dia5_2.jpg", "foto_dia5_3.jpg"], fotoFinal: "foto_dia5_4.jpg", pieFinal: "Mi plan favorito.",
+      texto: "Mi vida:\n\nHoy no te traigo nada que se pueda envolver. Hoy te traigo lo que nunca sé decirte bien cuando te tengo delante.\n\nDesde aquel 2 de septiembre, mi vida se divide en dos: antes de ti y contigo. Y no cambiaría ni un solo día de este lado.\n\nContigo he aprendido que el hogar no es un sitio: eres tú. Que da igual que estemos en París, encima de una tabla en mitad del mar o en el sofá sin hacer nada. Si estás tú, es mi plan favorito.\n\nGracias por quererme en los días fáciles y, sobre todo, en los que yo no lo pongo fácil. Por tu risa, que me arregla cualquier día. Por mirarme como si yo fuera suficiente.\n\nNo sé todo lo que nos traerá el futuro, pero sí sé con quién quiero vivirlo. Te elegiría en esta vida y en todas las que vengan.\n\nSiempre tú." } ] },
   { dia: 6, emoji: "🗓️", titulo: "El día que todo empezó", bloques: [
     { t: "recuerdo", fecha: "Un día cualquiera que dejó de serlo", lugar: "El sitio donde empezó todo",
       texto: "No sabía que ese día iba a cambiarlo todo. Me acuerdo de lo que llevabas puesto, de lo nerviosa que te reías y de que, al llegar a casa, no podía dejar de pensar en ti. Todavía me pasa.",
@@ -1031,8 +1087,23 @@ function bloqueHTML(b, dia, i) {
       <p class="total">${j.total} días contigo</p></div>`; }
     case "marco": return `<div class="b marco-zona"><figure class="marco"><div class="lazo-marco"><svg viewBox="0 0 100 80" aria-hidden="true">${lazo()}</svg></div>
       ${["a", "b", "c", "d"].map(e => `<span class="esquina ${e}">${ESQUINA}</span>`).join("")}
-      <div class="paspartu"><img src="${esc(b.archivo)}" alt="${esc(b.pie || "Foto")}" data-falta="${esc(b.archivo)}"></div>
+      <div class="paspartu"><img src="${esc(b.archivo)}" alt="${esc(b.pie || b.placa || "Foto")}" data-falta="${esc(b.archivo)}"${b.proporcion ? ` style="aspect-ratio:${esc(b.proporcion)}"` : ""}></div>
       <div class="brillo"></div>${b.placa ? `<span class="placa">${esc(b.placa)}</span>` : ""}</figure>${b.pie ? `<p class="pie">${esc(b.pie)}</p>` : ""}</div>`;
+    case "sobre": { const giros = [[-8, 6], [2.5, -8], [9, 8]], parrafos = b.texto.split(/\n\n+/), fin = 1.2 + parrafos.length * .5;
+      const mini = (a, n) => `<figure class="polaroid" style="--r:${giros[n % 3][0]}deg;--y:${giros[n % 3][1]}px;--d:${(.1 + n * .16).toFixed(2)}s"><img src="${esc(a)}" alt="Foto nuestra" data-falta="${esc(a)}"></figure>`;
+      return `<div class="b misiva" data-sobre><button type="button" class="sobre-escena" aria-label="Abrir la carta">
+      <span class="sobre-cuerpo"><span class="s-fondo"></span><span class="s-hoja"></span>
+        <svg class="s-frente" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sobre-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6F8"/><stop offset="1" stop-color="#F9CEDB"/></linearGradient>
+          <linearGradient id="sobre-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCDDE6"/><stop offset="1" stop-color="#F5B6C9"/></linearGradient></defs>
+          <path d="M0 0L150 108L300 0V200H0Z" fill="url(#sobre-a)"/><path d="M0 200L150 120L300 200Z" fill="#FFF3F6" stroke="#EBAFC2" stroke-width="1.2"/><path d="M0 0L150 108L300 0" fill="none" stroke="#EBAFC2" stroke-width="1.2"/></svg>
+        <svg class="s-solapa" viewBox="0 0 300 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300L158 106Q150 112 142 106Z" fill="url(#sobre-b)" stroke="#E9A9BD" stroke-width="1.2"/></svg>
+        <span class="s-para">${esc(b.para || "Para " + A.nombre)}</span><span class="s-lacre" aria-hidden="true">♥︎</span></span>
+      <span class="sobre-toca">Toca el sobre para abrirlo</span></button>
+      <div class="sobre-contenido" hidden>${b.fotos && b.fotos.length ? `<div class="abanico">${b.fotos.map(mini).join("")}</div>` : ""}
+      <div class="carta carta-viva">${parrafos.map((p, n) => `<p style="--d:${(1.2 + n * .5).toFixed(2)}s">${esc(p)}</p>`).join("")}<p class="firma mano" style="--d:${fin.toFixed(2)}s">Te quiero, ${esc(b.firma || A.firma)} ♡</p></div>
+      ${b.fotoFinal ? `<figure class="polaroid final" style="--d:${(fin + .5).toFixed(2)}s"><img src="${esc(b.fotoFinal)}" alt="${esc(b.pieFinal || "Foto nuestra")}" data-falta="${esc(b.fotoFinal)}">${b.pieFinal ? `<figcaption>${esc(b.pieFinal)}</figcaption>` : ""}</figure>` : ""}</div></div>`; }
+    case "voto": return `<div class="b juntos voto"><p class="ceja-oro">${esc(b.ceja)}</p><h3>${esc(b.frase)}</h3>
+      <div class="adorno" aria-hidden="true"><i></i><span>♥</span><i></i></div><p class="total">${esc(b.cierre)}</p></div>`;
     case "aventuras": return `<div class="b aventuras"><div class="rejilla">${b.celdas.map(c => `<div class="celda ${c.foto ? "foto" : ""}">${c.foto
       ? `<img src="${esc(c.foto)}" alt="${esc(c.etiqueta)}">`
       : `<video class="mudo" src="${esc(c.video)}" poster="${esc(c.portada)}" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="${esc(c.etiqueta)}"></video>`}<span>${esc(c.etiqueta)}</span></div>`).join("")}</div>${b.lema ? `<p class="lema">${esc(b.lema)}</p>` : ""}</div>`;
@@ -1074,6 +1145,19 @@ function activarBloques(raiz, dia) {
     mudos.forEach(v => reproductores.add(v)); todos(); setTimeout(todos, 600);
     raiz.addEventListener("click", todos); raiz.addEventListener("touchstart", todos, { passive: true });
   }
+  raiz.querySelectorAll("[data-sobre]").forEach(el => {
+    let abierto = false;
+    el.querySelector(".sobre-escena").addEventListener("click", async () => {
+      if (abierto) return; abierto = true;
+      el.classList.add("abre"); await espera(430);
+      el.classList.add("abre2"); await espera(330);
+      el.classList.add("sale");
+      const r = el.querySelector(".sobre-cuerpo").getBoundingClientRect();
+      confeti({ cantidad: 70, x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height * .2) / innerHeight, fuerza: [200, 600], duracion: 2.5 });
+      await espera(1500);
+      el.querySelector(".sobre-contenido").hidden = false; el.classList.add("abierta");
+    });
+  });
   raiz.querySelectorAll("[data-cupon]").forEach(el => {
     const i = +el.dataset.cupon; let confirmando = false;
     pintarCupon(el, dia, i, false);
@@ -1279,6 +1363,5 @@ function iniciar() {
 }
 iniciar();
 </script>
-
 </body>
 </html>
