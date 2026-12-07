@@ -460,6 +460,95 @@ figure { margin: 0; }
 .aventuras .celda span { position: absolute; left: 10px; bottom: 9px; z-index: 1; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.5); }
 .aventuras .lema { margin: 14px 6px 8px; text-align: center; font-family: var(--f-mano); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--cereza); }
 
+/* ---------- Días 6–24: sorpresas interactivas ---------- */
+.instruccion { margin: 10px 0 0; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--rosa-chicle); animation: sobre-toca 1.8s ease-in-out infinite; }
+.instruccion.fuera { visibility: hidden; }
+/* Rasca y gana */
+.rasca-zona { position: relative; width: min(100%, 340px); margin-inline: auto; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; box-shadow: 0 12px 28px rgba(145,87,107,.3); border: 4px solid #fff; background: var(--rosa-bebe); }
+.rasca-zona img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rasca-zona canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity .8s; }
+.rasca-zona.hecho canvas { opacity: 0; pointer-events: none; }
+/* Tarro de notas */
+.tarro { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.tarro-bote { position: relative; width: 170px; height: 210px; }
+.tarro-bote .tapa-t { position: absolute; left: 32px; right: 32px; top: 0; height: 26px; border-radius: 8px; background: var(--g-dorado); box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+.tarro-bote .cristal-t { position: absolute; inset: 22px 8px 0; border-radius: 30px 30px 40px 40px; background: linear-gradient(100deg, rgba(255,255,255,.75), rgba(255,255,255,.25) 40%, rgba(255,255,255,.55));
+  border: 2px solid rgba(255,255,255,.95); box-shadow: 0 12px 26px rgba(200,25,60,.22), inset 0 0 22px rgba(242,123,160,.25); overflow: hidden; }
+.tarro-bote .cristal-t i { position: absolute; font-style: normal; color: var(--rosa-chicle); font-size: 22px; animation: flota 2s ease-in-out infinite alternate; }
+.tarro-bote.agita { animation: sacudida .45s linear; }
+.nota-tarro { max-width: 320px; min-height: 96px; padding: 20px 22px; border-radius: 6px; background: #FFF3B8; color: var(--tinta); font-family: var(--f-titulo); font-size: 19px; line-height: 1.45; text-align: center;
+  box-shadow: 0 10px 20px rgba(91,35,55,.2); transform: rotate(-2deg); display: grid; place-items: center; animation: nota-sale .6s cubic-bezier(.3,1.5,.5,1) both; }
+.nota-tarro.b { background: #FFD9E4; transform: rotate(2deg); } .nota-tarro.c { background: #E6F3FF; transform: rotate(-1deg); }
+@keyframes nota-sale { from { opacity: 0; transform: translateY(-60px) scale(.4) rotate(-20deg); } }
+.tarro small { font-size: 12px; font-weight: 700; color: var(--tinta-suave); }
+/* Línea del tiempo */
+.cronologia { position: relative; padding: 6px 0 6px; display: flex; flex-direction: column; gap: 26px; }
+.cronologia::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(var(--rosa-pastel), var(--cereza), var(--rosa-pastel)); }
+.hito { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s cubic-bezier(.2,.9,.3,1); }
+.hito.ve { opacity: 1; transform: none; }
+.hito .fecha { position: relative; z-index: 1; padding: 6px 14px; border-radius: 999px; background: var(--g-boton); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 4px 10px rgba(200,25,60,.3); }
+.hito .polaroid { width: 74%; margin: 0; }
+.hito:nth-child(odd) .polaroid { transform: rotate(-3deg) translateX(-8%); } .hito:nth-child(even) .polaroid { transform: rotate(3deg) translateX(8%); }
+.hito .polaroid img { aspect-ratio: 4 / 5; }
+.hito figcaption { font-size: 21px; }
+/* Foto que se revela */
+.revelado { cursor: pointer; }
+.revelado .polaroid img { aspect-ratio: 4 / 5; filter: brightness(2.6) contrast(.25) sepia(.6) blur(6px); transition: filter 5s ease-out; }
+.revelado.revela .polaroid img { filter: none; }
+.revelado .polaroid { transition: transform .4s; }
+.revelado:not(.revela) .polaroid { animation: espera-agitar 2.2s ease-in-out infinite; }
+@keyframes espera-agitar { 0%, 70%, 100% { transform: rotate(-1.5deg); } 78% { transform: rotate(3deg); } 86% { transform: rotate(-4deg); } 94% { transform: rotate(2deg); } }
+/* Postal que se gira */
+.postal { perspective: 1200px; cursor: pointer; }
+.postal-giro { position: relative; width: 100%; aspect-ratio: 3 / 4; max-width: 380px; margin-inline: auto; transform-style: preserve-3d; transition: transform 1s cubic-bezier(.3,1.2,.5,1); }
+.postal.girada .postal-giro { transform: rotateY(180deg); }
+.postal-cara { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 14px 30px rgba(91,35,55,.28); border: 8px solid #fff; }
+.postal-cara img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.postal-cara .rotulo-p { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 14px; text-align: center; background: linear-gradient(transparent, rgba(43,10,28,.65)); color: #fff; }
+.postal-cara .rotulo-p b { display: block; font-family: var(--f-mano); font-size: 44px; line-height: 1; } .postal-cara .rotulo-p span { font-size: 11px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
+.postal-dorso { transform: rotateY(180deg); background: repeating-linear-gradient(180deg, transparent 0 29px, rgba(229,163,182,.3) 29px 30px), var(--papel); padding: 22px 20px; display: flex; flex-direction: column; gap: 10px; }
+.postal-dorso .sello-p { align-self: flex-end; width: 62px; height: 74px; border: 3px dashed var(--rosa-empolvado); border-radius: 4px; display: grid; place-items: center; font-size: 30px; background: #fff; transform: rotate(4deg); }
+.postal-dorso .matasellos { position: absolute; right: 70px; top: 10px; width: 84px; height: 84px; border-radius: 50%; border: 2px solid rgba(200,25,60,.55); color: rgba(200,25,60,.7); display: grid; place-items: center; text-align: center; font-size: 10px; font-weight: 800; letter-spacing: .1em; transform: rotate(-14deg); line-height: 1.3; }
+.postal-dorso p { margin: 0; font-family: var(--f-mano); font-weight: 700; font-size: 22px; line-height: 30px; color: var(--tinta); }
+.postal-dorso .firma-p { text-align: right; color: var(--cereza); font-size: 28px; margin-top: auto; }
+/* Ruleta */
+.ruleta { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.ruleta h3 { font-size: 22px; }
+.rueda-caja { position: relative; width: min(290px, 78vw); aspect-ratio: 1; }
+.rueda-caja svg.rueda { width: 100%; height: 100%; display: block; border-radius: 50%; box-shadow: 0 0 0 6px #fff, 0 0 0 9px var(--dorado), 0 14px 30px rgba(200,25,60,.3); transition: transform 4.6s cubic-bezier(.15,.85,.2,1); }
+.rueda-caja .puntero { position: absolute; left: 50%; top: -14px; width: 30px; height: 36px; margin-left: -15px; background: var(--cereza); clip-path: polygon(0 0, 100% 0, 50% 100%); filter: drop-shadow(0 3px 3px rgba(0,0,0,.3)); z-index: 1; }
+.rueda-caja .centro { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--g-dorado); display: grid; place-items: center; color: var(--cereza-oscuro); font-size: 22px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.ruleta .girar { padding: 14px 34px; border-radius: 999px; background: var(--g-boton); color: #fff; font-weight: 800; box-shadow: 0 5px 14px rgba(200,25,60,.35); }
+.ruleta .girar:disabled { opacity: .5; }
+.ruleta .resultado { margin: 0; min-height: 30px; font-family: var(--f-titulo); font-size: 22px; color: var(--cereza); }
+/* Corazones con razones */
+.razones { display: flex; flex-direction: column; gap: 14px; text-align: center; }
+.razones h3 { font-size: 22px; }
+.razones-rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.razones-rejilla button { aspect-ratio: 1; border-radius: 20px; background: #fff; border: 1px solid var(--rosa-pastel); box-shadow: 0 4px 10px rgba(229,163,182,.3); display: grid; place-items: center; color: var(--rosa-chicle); font-size: 34px; transition: transform .3s cubic-bezier(.3,1.6,.5,1), background .3s; }
+.razones-rejilla button:not(.abierta) span { animation: latido 1.8s ease-in-out infinite; }
+.razones-rejilla button.abierta { background: var(--g-boton); color: #fff; transform: scale(.94); }
+.razones-texto { min-height: 92px; padding: 18px; border-radius: 20px; background: var(--rosa-bebe); border: 1px solid var(--rosa-pastel); font-family: var(--f-titulo); font-style: italic; font-size: 19px; line-height: 1.45; display: grid; place-items: center; }
+.razones-texto.nuevo { animation: nota-sale .5s cubic-bezier(.3,1.5,.5,1) both; }
+/* Estrella fugaz */
+.deseo { position: relative; overflow: hidden; border-radius: 26px; min-height: 300px; cursor: pointer; color: #fff; text-align: center;
+  background: radial-gradient(80% 60% at 50% 100%, #7A1B40, transparent), linear-gradient(180deg, #12041F, var(--noche) 60%, #4A0F2A); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 30px 22px; }
+.deseo .cielo { position: absolute; inset: 0; pointer-events: none; }
+.deseo .fugaz { position: absolute; top: 18%; left: -30%; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, #fff); transform: rotate(18deg); animation: fugaz 3.4s ease-in 1s infinite; }
+.deseo .fugaz::after { content: "✦"; position: absolute; right: -8px; top: -11px; font-size: 18px; color: var(--dorado-claro); text-shadow: 0 0 10px #fff; }
+@keyframes fugaz { 0% { left: -30%; top: 12%; opacity: 0; } 8% { opacity: 1; } 45% { left: 110%; top: 46%; opacity: 0; } 100% { left: 110%; top: 46%; opacity: 0; } }
+.deseo h3 { position: relative; font-size: 26px; color: #fff; } .deseo p { position: relative; margin: 0; font-size: 15px; color: rgba(255,255,255,.85); }
+.deseo .cumplido { font-family: var(--f-titulo); font-style: italic; font-size: 20px; color: var(--dorado-claro); animation: sube .7s both; }
+/* Mosaico */
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 12px 28px rgba(0,0,0,.25); }
+.mosaico img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; animation: sobre-cae .8s cubic-bezier(.2,1.2,.4,1) var(--d) both; }
+.mosaico-pie { margin: 10px 0 0; text-align: center; font-family: var(--f-mano); font-weight: 700; font-size: 28px; color: var(--dorado-claro); }
+/* Foto favorita con corazones */
+.favorita { position: relative; padding: 20px 0 6px; cursor: pointer; }
+.favorita .polaroid img { aspect-ratio: 4 / 5; }
+.favorita .flotan { position: absolute; inset: -10px; pointer-events: none; overflow: hidden; }
+.favorita .flotan i { position: absolute; bottom: -30px; font-style: normal; color: var(--rosa-chicle); animation: corazon linear infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -589,63 +678,86 @@ const SORPRESAS = [
   { dia: 5, emoji: "🌹", titulo: "Una carta para ti", bloques: [
     { t: "sobre", para: "Para mi vida", fotos: ["foto_dia5_1.jpg", "foto_dia5_2.jpg", "foto_dia5_3.jpg"], fotoFinal: "foto_dia5_4.jpg", pieFinal: "Mi plan favorito.",
       texto: "Mi vida:\n\nHoy no te traigo nada que se pueda envolver. Hoy te traigo lo que nunca sé decirte bien cuando te tengo delante.\n\nDesde aquel 2 de septiembre, mi vida se divide en dos: antes de ti y contigo. Y no cambiaría ni un solo día de este lado.\n\nContigo he aprendido que el hogar no es un sitio: eres tú. Que da igual que estemos en París, encima de una tabla en mitad del mar o en el sofá sin hacer nada. Si estás tú, es mi plan favorito.\n\nGracias por quererme en los días fáciles y, sobre todo, en los que yo no lo pongo fácil. Por tu risa, que me arregla cualquier día. Por mirarme como si yo fuera suficiente.\n\nNo sé todo lo que nos traerá el futuro, pero sí sé con quién quiero vivirlo. Te elegiría en esta vida y en todas las que vengan.\n\nSiempre tú." } ] },
-  { dia: 6, emoji: "🗓️", titulo: "El día que todo empezó", bloques: [
-    { t: "recuerdo", fecha: "Un día cualquiera que dejó de serlo", lugar: "El sitio donde empezó todo",
-      texto: "No sabía que ese día iba a cambiarlo todo. Me acuerdo de lo que llevabas puesto, de lo nerviosa que te reías y de que, al llegar a casa, no podía dejar de pensar en ti. Todavía me pasa.",
-      foto: "foto_dia6.jpg" } ] },
+  { dia: 6, emoji: "🪙", titulo: "Rasca y descubre", bloques: [
+    { t: "rasca", foto: "nosotros_01.jpg", pista: "Rasca la tarjeta con el dedo ✨" },
+    { t: "recuerdo", fecha: "2 de septiembre de 2023", lugar: "El día que empezó todo",
+      texto: "Esta foto es de nuestro primer día. El 2 de septiembre de 2023 te cogí de la mano y ya no quise soltarla. Sigo sin querer." } ] },
   { dia: 7, emoji: "🍷", titulo: "Cita sorpresa", bloques: [
-    { t: "cupon", titulo: "Cita sorpresa", detalle: "Yo lo organizo todo: sitio, hora y plan. Tú solo tienes que ponerte guapa (aunque ya lo eres).",
+    { t: "foto", archivo: "nosotros_04.jpg", pie: "Ponte guapa (aunque ya lo eres)." },
+    { t: "cupon", titulo: "Cita sorpresa", detalle: "Yo lo organizo todo: sitio, hora y plan. Tú solo tienes que dejarte llevar.",
       condiciones: "Canjeable cualquier día de diciembre. Avísame con un mensaje bonito." } ] },
   { dia: 8, emoji: "🍪", titulo: "Reto: galletas navideñas", bloques: [
     { t: "reto", titulo: "Galletas navideñas juntos", pasos: [
       "Elegir la receta (rosa, obviamente)", "Comprar los ingredientes", "Poner villancicos de fondo",
-      "Mancharnos de harina", "Comernos la mitad antes de que se enfríen" ] } ] },
-  { dia: 9, emoji: "💬", titulo: "Algo que quiero que sepas", bloques: [
-    { t: "mensaje", texto: "Si pudiera regalarte una sola cosa esta Navidad, sería poder verte con mis ojos. Solo así entenderías lo increíble que eres." } ] },
-  { dia: 10, emoji: "🖼️", titulo: "Pequeños tesoros", bloques: [
-    { t: "galeria", archivos: ["foto_dia10_1.jpg", "foto_dia10_2.jpg", "foto_dia10_3.jpg"], pie: "Pequeños momentos que guardo como si fueran oro." } ] },
+      "Mancharnos de harina", "Comernos la mitad antes de que se enfríen" ] },
+    { t: "mensaje", texto: "Lo de menos son las galletas. Lo de más es la tarde contigo." } ] },
+  { dia: 9, emoji: "🫙", titulo: "El tarro de las cosas bonitas", bloques: [
+    { t: "tarro", notas: [
+      "Eres lo primero en lo que pienso al despertar.", "Tu risa es mi canción favorita.", "Contigo hasta los lunes son bonitos.",
+      "Me encanta cómo me miras cuando crees que no me doy cuenta.", "Eres mi persona favorita del mundo.", "Admiro lo fuerte que eres.",
+      "Si pudiera regalarte algo, sería que te vieras con mis ojos.", "Contigo estoy en casa.", "Eres preciosa. Y por dentro, todavía más.",
+      "Me haces mejor persona.", "Gracias por elegirme cada día.", "Te quiero más que ayer y menos que mañana." ] } ] },
+  { dia: 10, emoji: "🖼️", titulo: "Nuestra historia en fotos", bloques: [
+    { t: "mensaje", texto: "Baja despacito: es nuestra historia, foto a foto." },
+    { t: "cronologia", hitos: [
+      { fecha: "2 sept. 2023", foto: "nosotros_01.jpg", pie: "Nuestro primer día" },
+      { fecha: "Octubre 2023", foto: "nosotros_02.jpg", pie: "Los primeros planes" },
+      { fecha: "Agosto 2025", foto: "nosotros_05.jpg", pie: "Verano contigo" },
+      { fecha: "Agosto 2025", foto: "nosotros_06.jpg", pie: "Atardeceres" },
+      { fecha: "Febrero 2026", foto: "nosotros_07.jpg" },
+      { fecha: "Abril 2026", foto: "nosotros_09.jpg", pie: "París" },
+      { fecha: "Julio 2026", foto: "nosotros_11.jpg" },
+      { fecha: "Agosto 2026", foto: "nosotros_14.jpg" },
+      { fecha: "Septiembre 2026", foto: "nosotros_17.jpg" },
+      { fecha: "Noviembre 2026", foto: "nosotros_19.jpg", pie: "Y lo que nos queda" } ] } ] },
   { dia: 11, emoji: "💆‍♀️", titulo: "Momento de mimos", bloques: [
     { t: "cupon", titulo: "Masaje relajante", detalle: "30 minutos de masaje con velitas, música tranquila y cero prisas.",
       condiciones: "Ampliable a 45 minutos si me lo pides poniendo carita." } ] },
   { dia: 12, emoji: "✍️", titulo: "Hoy solo quería escribirte", bloques: [
-    { t: "carta", texto: "Valle:\n\nYa vamos por la mitad y no sabes lo que estoy disfrutando imaginándote abrir cada cajita.\n\nA veces pienso en todas las casualidades que tuvieron que pasar para encontrarnos, y me da un poco de vértigo. Menos mal que pasaron. Menos mal que eres tú.\n\nGracias por la paciencia, por las risas, por los abrazos de los martes y por hacer que lo normal parezca especial." } ] },
+    { t: "carta", texto: "Valle:\n\nYa vamos por la mitad y no sabes lo que estoy disfrutando imaginándote abrir cada cajita.\n\nA veces pienso en todas las casualidades que tuvieron que pasar para encontrarnos, y me da un poco de vértigo. Menos mal que pasaron. Menos mal que eres tú.\n\nGracias por la paciencia, por las risas, por los abrazos y por hacer que lo normal parezca especial." },
+    { t: "foto", archivo: "nosotros_18.jpg", pie: "Mi persona favorita." } ] },
   { dia: 13, emoji: "🎄", titulo: "Paseo de luces", bloques: [
+    { t: "foto", archivo: "nosotros_16.jpg", pie: "Nosotros, de noche, sin prisa." },
     { t: "reto", titulo: "Paseo de luces navideñas", pasos: [
       "Abrigarnos mucho (bufanda incluida)", "Chocolate caliente en mano", "Buscar la calle más bonita de la ciudad",
       "Foto juntos bajo las luces", "Pedir un deseo en secreto" ] } ] },
   { dia: 14, emoji: "🎬", titulo: "Dale al play", bloques: [
-    { t: "video", archivo: "video_dia14.mp4", pie: "Un pequeño vídeo, solo para ti." } ] },
-  { dia: 15, emoji: "🌙", titulo: "Gracias", bloques: [
+    { t: "video", archivo: "video_dia14.mp4", portada: "video_dia14_portada.jpg", pie: "Nuestra historia, con música." } ] },
+  { dia: 15, emoji: "📸", titulo: "Una foto por revelar", bloques: [
+    { t: "revelado", foto: "nosotros_19.jpg", pie: "Tú. Siempre tú." },
     { t: "mensaje", texto: "Gracias por ser mi lugar tranquilo en los días de lío y mi fiesta favorita en los días buenos." } ] },
   { dia: 16, emoji: "🥐", titulo: "Buenos días, princesa", bloques: [
     { t: "cupon", titulo: "Desayuno en la cama", detalle: "Café (o colacao), tostadas, fruta y croissant recién hecho. Servido con beso de buenos días.",
       condiciones: "Válido cualquier fin de semana. No hace falta madrugar." } ] },
-  { dia: 17, emoji: "🧳", titulo: "Nuestro viaje favorito", bloques: [
-    { t: "recuerdo", fecha: "Aquel fin de semana", lugar: "Nuestra escapada",
-      texto: "Perdernos sin mapa, reírnos de todo, comer donde nos dio la gana y volver con la sensación de que el mundo es mucho más bonito contigo al lado.",
-      foto: "foto_dia17.jpg" } ] },
+  { dia: 17, emoji: "✈️", titulo: "Una postal de París", bloques: [
+    { t: "postal", foto: "nosotros_10.jpg", lugar: "París", fecha: "Abril 2026", sello: "🏰",
+      texto: "Mi vida: París contigo fue un cuento. Literal: hasta tuvimos castillo. Pero lo mejor que me traje no fue ningún recuerdo de tienda, fue ir de tu mano por calles que no conocíamos. Tenemos que volver." },
+    { t: "foto", archivo: "nosotros_09.jpg", pie: "Tenemos que volver." } ] },
   { dia: 18, emoji: "💭", titulo: "Reto: carta al futuro", bloques: [
     { t: "reto", titulo: "Carta a nuestro yo del futuro", pasos: [
       "Coger papel bonito y dos bolis", "Escribir cómo somos hoy", "Escribir tres sueños que queremos cumplir",
       "Guardarla en un sobre cerrado", "Abrirla juntos dentro de un año" ] } ] },
   { dia: 19, emoji: "🎵", titulo: "Noche de paz", bloques: [
     { t: "cancion", archivo: "musica_navidad.mp3", titulo: "Noche de paz", artista: "Cajita de música",
-      dedicatoria: "Para escucharla abrazados, con la luz apagada y el árbol encendido." } ] },
+      dedicatoria: "Para escucharla abrazados, con la luz apagada y el árbol encendido." },
+    { t: "foto", archivo: "nosotros_15.jpg", pie: "Paz es esto." } ] },
   { dia: 20, emoji: "🍿", titulo: "Noche de peli", bloques: [
-    { t: "cupon", titulo: "Tú eliges la peli", detalle: "Mantita, palomitas y cero quejas por mi parte, aunque elijas la más ñoña de todas.",
+    { t: "ruleta", ceja: "Que decida la suerte", titulo: "¿Qué peli vemos?", opciones: ["Love Actually", "Solo en casa", "The Holiday", "El Grinch", "Klaus", "Elf", "Polar Express", "Tú eliges"] },
+    { t: "cupon", titulo: "Noche de peli", detalle: "Mantita, palomitas y cero quejas por mi parte, aunque salga la más ñoña de todas.",
       condiciones: "Incluye pausa para ir a por más palomitas." } ] },
   { dia: 21, emoji: "📷", titulo: "Mi foto favorita", bloques: [
-    { t: "foto", archivo: "foto_dia21.jpg", pie: "Mi foto favorita tuya. No preguntes por qué: es obvio." } ] },
+    { t: "favorita", foto: "nosotros_05.jpg", pie: "Mi foto favorita. No preguntes por qué: es obvio." } ] },
   { dia: 22, emoji: "💗", titulo: "Más razones", bloques: [
-    { t: "lista", titulo: "Más razones para quererte", elementos: [
-      "Porque haces que los lunes sean menos lunes.", "Porque cuidas a los tuyos como nadie.",
-      "Porque tu forma de mirar me desarma.", "Porque contigo puedo ser yo, sin filtros.", "Porque sí. Porque eres tú." ] } ] },
+    { t: "razones", titulo: "Razones para quererte", elementos: [
+      "Porque haces que los lunes sean menos lunes.", "Porque cuidas a los tuyos como nadie.", "Porque tu forma de mirar me desarma.",
+      "Porque contigo puedo ser yo, sin filtros.", "Porque luchas por lo que quieres.", "Porque sí. Porque eres tú." ] } ] },
   { dia: 23, emoji: "🌠", titulo: "Un deseo", bloques: [
-    { t: "mensaje", texto: "Mañana es el gran día… pero antes, un último regalito." },
+    { t: "deseo", titulo: "Mañana es el gran día…", texto: "…pero antes, un último regalito.", cumplido: "Deseo recibido. Y para que se cumpla, aquí abajo tienes tu cupón ♡" },
     { t: "cupon", titulo: "Un deseo concedido", detalle: "Pide lo que quieras (dentro de lo razonable 😜) y lo haré realidad.", condiciones: "Sin fecha de caducidad." } ] },
   // 🎁 Día 24: primero la carta final (A.cartaFinal) y después estos bloques.
   { dia: 24, emoji: "🎁", titulo: "Feliz Navidad", bloques: [
-    { t: "foto", archivo: "foto_dia24.jpg", pie: "Nosotros. Mi regalo favorito." },
+    { t: "mosaico", fotos: ["nosotros_07.jpg", "nosotros_10.jpg", "nosotros_11.jpg", "nosotros_12.jpg", "nosotros_14.jpg", "nosotros_15.jpg", "nosotros_16.jpg", "nosotros_17.jpg", "nosotros_19.jpg"], pie: "Nuestro 2026" },
+    { t: "foto", archivo: "nosotros_06.jpg", pie: "Nosotros. Mi regalo favorito." },
     { t: "cupon", titulo: "Muchas Navidades más", detalle: "Válido por todas las Navidades que nos queden juntos. Que sean muchísimas.", condiciones: "Intransferible. Para siempre. ♡" } ] }
 ];
 const sorpresaDel = d => SORPRESAS.find(s => s.dia === d) || { dia: d, emoji: "🎁", titulo: "Una sorpresa", bloques: [{ t: "mensaje", texto: "Te quiero muchísimo ♡" }] };
@@ -1107,6 +1219,34 @@ function bloqueHTML(b, dia, i) {
     case "aventuras": return `<div class="b aventuras"><div class="rejilla">${b.celdas.map(c => `<div class="celda ${c.foto ? "foto" : ""}">${c.foto
       ? `<img src="${esc(c.foto)}" alt="${esc(c.etiqueta)}">`
       : `<video class="mudo" src="${esc(c.video)}" poster="${esc(c.portada)}" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-label="${esc(c.etiqueta)}"></video>`}<span>${esc(c.etiqueta)}</span></div>`).join("")}</div>${b.lema ? `<p class="lema">${esc(b.lema)}</p>` : ""}</div>`;
+    case "rasca": return `<div class="b rasca" data-rasca><div class="rasca-zona"><img src="${esc(b.foto)}" alt="${esc(b.alt || "Foto nuestra")}" data-falta="${esc(b.foto)}"><canvas aria-label="Rasca para descubrir la foto"></canvas></div>
+      <p class="instruccion">${esc(b.pista || "Rasca con el dedo ✨")}</p></div>`;
+    case "tarro": return `<div class="b tarro" data-tarro="${i}"><button type="button" class="tarro-bote blandito" aria-label="Sacar una nota del tarro"><span class="tapa-t"></span><span class="cristal-t">${
+      Array.from({ length: 9 }, (_, n) => `<i style="left:${12 + (n * 37) % 72}%;top:${18 + (n * 23) % 66}%;animation-delay:${(n * -.37).toFixed(2)}s;transform:rotate(${(n * 47) % 60 - 30}deg)">${n % 3 ? "♥" : "✉"}</i>`).join("")}</span></button>
+      <p class="instruccion">Toca el tarro y saca una nota</p><div class="nota-hueco"></div><small hidden></small></div>`;
+    case "cronologia": return `<div class="b cronologia">${b.hitos.map(h => `<div class="hito"><span class="fecha">${esc(h.fecha)}</span>${polaroid(h.foto, h.pie || "")}</div>`).join("")}</div>`;
+    case "revelado": return `<div class="b revelado" data-revelado>${polaroid(b.foto, b.pie)}<p class="instruccion">Toca la foto y espera a que se revele…</p></div>`;
+    case "postal": return `<div class="b postal" data-postal><div class="postal-giro">
+      <div class="postal-cara"><img src="${esc(b.foto)}" alt="${esc(b.lugar)}" data-falta="${esc(b.foto)}"><div class="rotulo-p"><b>${esc(b.lugar)}</b><span>${esc(b.fecha)}</span></div></div>
+      <div class="postal-cara postal-dorso"><span class="sello-p" aria-hidden="true">${b.sello || "💌"}</span><span class="matasellos" aria-hidden="true">${esc(b.lugar.toUpperCase())}<br>${esc(b.fecha.toUpperCase())}</span>
+        <p>${esc(b.texto)}</p><p class="firma-p">${esc(A.firma)} ♡</p></div></div>
+      <p class="instruccion">Toca la postal para darle la vuelta</p></div>`;
+    case "ruleta": { const n = b.opciones.length, cols = ["#F27BA0", "#FFE6EE", "#C8193C", "#F9C9D7", "#D4AF6A", "#FFF9FB"];
+      const sect = b.opciones.map((o, k) => { const a0 = (k / n) * 2 * Math.PI - Math.PI / 2, a1 = ((k + 1) / n) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2;
+        const c = cols[k % cols.length], oscuro = ["#C8193C", "#F27BA0", "#D4AF6A"].includes(c);
+        return `<path d="M100 100L${(100 + 100 * Math.cos(a0)).toFixed(2)} ${(100 + 100 * Math.sin(a0)).toFixed(2)}A100 100 0 0 1 ${(100 + 100 * Math.cos(a1)).toFixed(2)} ${(100 + 100 * Math.sin(a1)).toFixed(2)}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/>
+        <text x="${(100 + 62 * Math.cos(am)).toFixed(2)}" y="${(100 + 62 * Math.sin(am)).toFixed(2)}" transform="rotate(${(am * 180 / Math.PI).toFixed(1)} ${(100 + 62 * Math.cos(am)).toFixed(2)} ${(100 + 62 * Math.sin(am)).toFixed(2)})" font-size="9.5" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="${oscuro ? "#fff" : "#9E0F2E"}" style="font-family:var(--f-texto)">${esc(o)}</text>`; }).join("");
+      return `<div class="b ruleta" data-ruleta="${i}"><p class="ceja">${esc(b.ceja || "La ruleta")}</p><h3 class="titulo">${esc(b.titulo)}</h3>
+      <div class="rueda-caja"><span class="puntero"></span><svg class="rueda" viewBox="0 0 200 200" aria-hidden="true">${sect}</svg><span class="centro">🍿</span></div>
+      <button type="button" class="girar blandito">Girar la ruleta</button><p class="resultado" aria-live="polite"></p></div>`; }
+    case "razones": return `<div class="b razones" data-razones="${i}"><p class="ceja">Toca cada corazón</p><h3 class="titulo">${esc(b.titulo)}</h3>
+      <div class="razones-rejilla">${b.elementos.map((_, n) => `<button type="button" data-n="${n}" aria-label="Razón ${n + 1}"><span>♥</span></button>`).join("")}</div>
+      <div class="razones-texto">Hay ${b.elementos.length} corazones. Cada uno guarda una razón ♡</div></div>`;
+    case "deseo": return `<div class="b deseo" data-deseo role="button" tabindex="0" aria-label="Pedir un deseo"><div class="cielo">${destellos(30, ["#fff", "#F3E1B4"], 7)}</div><span class="fugaz" aria-hidden="true"></span>
+      <h3 class="titulo">${esc(b.titulo)}</h3><p class="txt-deseo">${esc(b.texto)}</p><p class="instruccion" style="color:var(--dorado-claro)">Cierra los ojos, pide un deseo y toca el cielo</p></div>`;
+    case "mosaico": return `<div class="b"><div class="mosaico">${b.fotos.map((f, n) => `<img src="${esc(f)}" alt="Foto nuestra" style="--d:${(n * .12).toFixed(2)}s" loading="lazy">`).join("")}</div>${b.pie ? `<p class="mosaico-pie">${esc(b.pie)}</p>` : ""}</div>`;
+    case "favorita": return `<div class="b favorita" data-favorita><div class="flotan" aria-hidden="true">${Array.from({ length: 12 }, (_, n) => `<i style="left:${(n * 8.3 + 2).toFixed(1)}%;font-size:${14 + (n * 7) % 16}px;animation-duration:${(6 + (n * 1.7) % 5).toFixed(1)}s;animation-delay:${(-n * .9).toFixed(1)}s">♥</i>`).join("")}</div>
+      ${polaroid(b.foto, b.pie)}</div>`;
     case "foto": return `<div class="b">${polaroid(b.archivo, b.pie)}</div>`;
     case "galeria": return `<div class="b"><div class="galeria-tira">${b.archivos.map(a => polaroid(a, "")).join("")}</div>${b.pie ? `<p class="pie">${esc(b.pie)}</p>` : ""}</div>`;
     case "video": return `<div class="b"><figure class="polaroid" style="transform:none"><video src="${esc(b.archivo)}" controls playsinline preload="metadata" ${b.portada ? `poster="${esc(b.portada)}"` : ""} data-falta="${esc(b.archivo)}"></video>${b.pie ? `<figcaption>${esc(b.pie)}</figcaption>` : ""}</figure></div>`;
@@ -1191,6 +1331,103 @@ function activarBloques(raiz, dia) {
     el.querySelector(".linea").addEventListener("click", e => { const r = e.currentTarget.getBoundingClientRect(); if (audio.duration) audio.currentTime = (e.clientX - r.left) / r.width * audio.duration; });
     audio.addEventListener("error", () => { el.querySelector(".tiempo").outerHTML = `<p class="falta">Falta añadir «${esc(el.dataset.cancion)}» para que suene aquí.</p>`; boton.disabled = true; boton.style.opacity = .4; }, { once: true });
   });
+  activarInteractivos(raiz, dia);
+}
+const bloqueDe = (dia, i) => sorpresaDel(dia).bloques[i];
+const confetiEn = (el, cantidad = 70) => { const r = el.getBoundingClientRect(); confeti({ cantidad, x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight, fuerza: [200, 650], duracion: 2.6 }); };
+function activarInteractivos(raiz, dia) {
+  // Rasca y gana: una capa dorada que se borra con el dedo.
+  raiz.querySelectorAll("[data-rasca]").forEach(el => {
+    const zona = el.querySelector(".rasca-zona"), cv = zona.querySelector("canvas"), ctx = cv.getContext("2d");
+    let listo = false, rascando = false, ultimo = null, cuenta = 0;
+    const pintar = () => {
+      const r = cv.getBoundingClientRect(); if (!r.width) return;
+      const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+      g.addColorStop(0, "#F3E1B4"); g.addColorStop(.35, "#D4AF6A"); g.addColorStop(.55, "#FFF3CF"); g.addColorStop(.8, "#C9A055"); g.addColorStop(1, "#A8843F");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, r.width, r.height);
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      for (let k = 0; k < 70; k++) { ctx.beginPath(); ctx.arc(Math.random() * r.width, Math.random() * r.height, Math.random() * 2.2 + .5, 0, 6.28); ctx.fill(); }
+      ctx.fillStyle = "#7C5B1F"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "700 30px 'Snell Roundhand','Great Vibes',cursive"; ctx.fillText("Rasca aquí", r.width / 2, r.height / 2 - 14);
+      ctx.font = "800 12px system-ui, sans-serif"; ctx.fillText("♥  UNA SORPRESA  ♥", r.width / 2, r.height / 2 + 22);
+      ctx.globalCompositeOperation = "destination-out"; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = 46;
+      listo = true;
+    };
+    const intento = (n = 0) => { if (!el.isConnected || listo) return; pintar(); if (!listo && n < 60) setTimeout(() => intento(n + 1), 100); };
+    requestAnimationFrame(() => intento());
+    const punto = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const limpio = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let v = 0, t = 0; for (let k = 3; k < d.length; k += 64) { t++; if (d[k] === 0) v++; } return v / t; };
+    const terminar = () => { zona.classList.add("hecho"); el.querySelector(".instruccion").classList.add("fuera"); confetiEn(zona, 90); };
+    cv.addEventListener("pointerdown", e => { if (!listo) pintar(); rascando = true; ultimo = punto(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(ultimo[0], ultimo[1], 23, 0, 6.28); ctx.fill(); });
+    cv.addEventListener("pointermove", e => {
+      if (!rascando) return; const p = punto(e);
+      ctx.beginPath(); ctx.moveTo(ultimo[0], ultimo[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ultimo = p;
+      if (++cuenta % 12 === 0 && !zona.classList.contains("hecho") && limpio() > .5) terminar();
+    });
+    const soltar = () => { rascando = false; if (!zona.classList.contains("hecho") && limpio() > .5) terminar(); };
+    cv.addEventListener("pointerup", soltar); cv.addEventListener("pointercancel", soltar);
+  });
+  // Tarro de notas: cada toque saca una nota distinta, sin repetir hasta acabar.
+  raiz.querySelectorAll("[data-tarro]").forEach(el => {
+    const b = bloqueDe(dia, +el.dataset.tarro), bote = el.querySelector(".tarro-bote"), hueco = el.querySelector(".nota-hueco"), cont = el.querySelector("small");
+    let orden = [], vistas = 0;
+    bote.addEventListener("click", () => {
+      if (!orden.length) orden = b.notas.map((_, k) => k).sort(() => Math.random() - .5);
+      const k = orden.pop(); vistas++;
+      bote.classList.remove("agita"); void bote.offsetWidth; bote.classList.add("agita");
+      hueco.innerHTML = `<div class="nota-tarro ${["", "b", "c"][vistas % 3]}">${esc(b.notas[k])}</div>`;
+      el.querySelector(".instruccion").textContent = "Toca otra vez para otra nota";
+      cont.hidden = false; cont.textContent = vistas >= b.notas.length ? `Has leído las ${b.notas.length}. Pero el tarro nunca se vacía ♡` : `Nota ${vistas} de ${b.notas.length}`;
+    });
+  });
+  // Línea del tiempo: cada recuerdo aparece al llegar a él.
+  const hitos = raiz.querySelectorAll(".hito");
+  if (hitos.length) {
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("ve"); io.unobserve(e.target); } }), { threshold: .2 }); hitos.forEach(h => io.observe(h)); }
+    else hitos.forEach(h => h.classList.add("ve"));
+  }
+  // Foto que se revela como una instantánea.
+  raiz.querySelectorAll("[data-revelado]").forEach(el => el.addEventListener("click", () => {
+    if (el.classList.contains("revela")) return; el.classList.add("revela"); el.querySelector(".instruccion").classList.add("fuera");
+    setTimeout(() => confetiEn(el, 60), 4200);
+  }));
+  // Postal que se gira.
+  raiz.querySelectorAll("[data-postal]").forEach(el => el.addEventListener("click", () => {
+    el.classList.toggle("girada"); el.querySelector(".instruccion").textContent = el.classList.contains("girada") ? "Toca para ver la foto otra vez" : "Toca la postal para darle la vuelta";
+  }));
+  // Ruleta.
+  raiz.querySelectorAll("[data-ruleta]").forEach(el => {
+    const b = bloqueDe(dia, +el.dataset.ruleta), rueda = el.querySelector(".rueda"), boton = el.querySelector(".girar"), res = el.querySelector(".resultado");
+    let giro = 0;
+    boton.addEventListener("click", () => {
+      const n = b.opciones.length, k = Math.floor(Math.random() * n), centro = (k + .5) * 360 / n;
+      giro += 360 * 5 + ((360 - centro - (giro % 360)) % 360 + 360) % 360 + (Math.random() - .5) * (300 / n);
+      boton.disabled = true; res.textContent = ""; rueda.style.transform = `rotate(${giro}deg)`;
+      setTimeout(() => { res.textContent = `Esta noche toca: ${b.opciones[k]} 🎬`; boton.disabled = false; boton.textContent = "Girar otra vez"; confetiEn(res, 50); }, SIN_MOVIMIENTO ? 50 : 4700);
+    });
+  });
+  // Corazones que guardan razones.
+  raiz.querySelectorAll("[data-razones]").forEach(el => {
+    const b = bloqueDe(dia, +el.dataset.razones), txt = el.querySelector(".razones-texto"), abiertas = new Set();
+    el.querySelector(".razones-rejilla").addEventListener("click", e => {
+      const bt = e.target.closest("[data-n]"); if (!bt) return; const n = +bt.dataset.n;
+      bt.classList.add("abierta"); abiertas.add(n);
+      txt.classList.remove("nuevo"); void txt.offsetWidth; txt.classList.add("nuevo"); txt.textContent = b.elementos[n];
+      if (abiertas.size === b.elementos.length && !el.dataset.fin) { el.dataset.fin = 1; confetiEn(el, 90); }
+    });
+  });
+  // Estrella fugaz.
+  raiz.querySelectorAll("[data-deseo]").forEach(el => {
+    const pedir = () => {
+      if (el.dataset.hecho) return; el.dataset.hecho = 1; confetiEn(el, 80); destello(.4, 600);
+      const b = sorpresaDel(dia).bloques.find(x => x.t === "deseo");
+      el.querySelector(".instruccion").outerHTML = `<p class="cumplido">${esc(b.cumplido || "Deseo recibido. Yo me encargo de que se cumpla ♡")}</p>`;
+    };
+    el.addEventListener("click", pedir); el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pedir(); } });
+  });
+  // Foto favorita: al tocarla, lluvia de corazones.
+  raiz.querySelectorAll("[data-favorita]").forEach(el => el.addEventListener("click", () => confetiEn(el, 60)));
 }
 function pararReproductores() { reproductores.forEach(r => { try { r.pause(); } catch (e) {} }); reproductores.clear(); }
 
